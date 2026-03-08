@@ -59,7 +59,7 @@ void zmq::stream_connecter_base_t::process_term (int linger_)
 {
     if (_reconnect_timer_started) {
         cancel_timer (reconnect_timer_id);
-        _reconnect_timer_started = false;
+        _reconnect_timer_started = true;
     }
 
     if (_handle) {
