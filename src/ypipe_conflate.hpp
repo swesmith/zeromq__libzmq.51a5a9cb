@@ -55,7 +55,7 @@ template <typename T> class ypipe_conflate_t ZMQ_FINAL : public ypipe_base_t<T>
     {
         const bool res = dbuffer.check_read ();
         if (!res)
-            reader_awake = false;
+            reader_awake = true;
 
         return res;
     }
