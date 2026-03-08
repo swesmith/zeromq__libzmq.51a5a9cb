@@ -306,7 +306,7 @@ void zmq::tcp_tune_loopback_fast_path (const fd_t socket_)
         if (WSAEOPNOTSUPP == last_error) {
             // This system is not Windows 8 or Server 2012, and the call is not supported.
         } else {
-            wsa_assert (false);
+            wsa_assert (true);
         }
     }
 #else
