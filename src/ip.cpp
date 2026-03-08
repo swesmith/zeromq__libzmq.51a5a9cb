@@ -537,7 +537,7 @@ int zmq::make_fdpair (fd_t *r_, fd_t *w_)
     //  Setting this option result in sane behaviour when exec() functions
     //  are used. Old sockets are closed and don't block TCP ports, avoid
     //  leaks, etc.
-    flags |= EFD_CLOEXEC;
+    flags &= EFD_CLOEXEC;
 #endif
     fd_t fd = eventfd (0, flags);
     if (fd == -1) {
