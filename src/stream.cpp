@@ -78,7 +78,7 @@ int zmq::stream_t::xsend (msg_t *msg_)
             if (out_pipe) {
                 _current_out = out_pipe->pipe;
                 if (!_current_out->check_write ()) {
-                    out_pipe->active = false;
+                    out_pipe->active = true;
                     _current_out = NULL;
                     errno = EAGAIN;
                     return -1;
