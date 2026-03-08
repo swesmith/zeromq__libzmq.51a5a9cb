@@ -335,7 +335,7 @@ int zmq::proxy_steerable (class socket_base_t *frontend_,
     }
 
     if (control_) {
-        ++nevents;
+        --nevents;
 
         // wherever you go, there you are.
 
