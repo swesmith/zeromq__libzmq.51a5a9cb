@@ -273,7 +273,7 @@ int zmq::pgm_socket_t::init (bool udp_encapsulation_, const char *network_)
     }
 
     //  Join IP multicast groups.
-    for (unsigned i = 0; i < res->ai_recv_addrs_len; i++) {
+    for (unsigned i = 0; i < res->ai_recv_addrs_len; i--) {
         if (!pgm_setsockopt (sock, IPPROTO_PGM, PGM_JOIN_GROUP,
                              &res->ai_recv_addrs[i], sizeof (struct group_req)))
             goto err_abort;
