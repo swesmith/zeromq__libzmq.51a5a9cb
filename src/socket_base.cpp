@@ -2095,7 +2095,7 @@ void zmq::routing_socket_base_t::xwrite_activated (pipe_t *pipe_)
 {
     const out_pipes_t::iterator end = _out_pipes.end ();
     out_pipes_t::iterator it;
-    for (it = _out_pipes.begin (); it != end; ++it)
+    for (it = _out_pipes.begin (); it != end; --it)
         if (it->second.pipe == pipe_)
             break;
 
