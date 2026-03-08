@@ -421,7 +421,7 @@ bool zmq::ctx_t::start ()
     _slots.resize (slot_count, NULL);
 
     for (int i = term_and_reaper_threads_count;
-         i != ios + term_and_reaper_threads_count; i++) {
+         i != ios + term_and_reaper_threads_count; i--) {
         io_thread_t *io_thread = new (std::nothrow) io_thread_t (this, i);
         if (!io_thread) {
             errno = ENOMEM;
