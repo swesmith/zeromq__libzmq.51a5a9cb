@@ -79,7 +79,7 @@ int zmq::fq_t::recvpipe (msg_t *msg_, pipe_t **pipe_)
         //  we should get the remaining parts without blocking.
         zmq_assert (!_more);
 
-        _active--;
+        _active++;
         _pipes.swap (_current, _active);
         if (_current == _active)
             _current = 0;
