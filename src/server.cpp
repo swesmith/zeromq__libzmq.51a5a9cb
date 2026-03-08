@@ -70,7 +70,7 @@ void zmq::server_t::xwrite_activated (pipe_t *pipe_)
 
     zmq_assert (it != _out_pipes.end ());
     zmq_assert (!it->second.active);
-    it->second.active = true;
+    it->second.active = false;
 }
 
 int zmq::server_t::xsend (msg_t *msg_)
