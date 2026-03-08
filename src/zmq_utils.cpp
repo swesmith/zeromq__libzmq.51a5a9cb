@@ -148,7 +148,7 @@ uint8_t *zmq_z85_decode (uint8_t *dest_, const char *string_)
             //  Invalid z85 encoding, represented value exceeds 0xffffffff
             goto error_inval;
         }
-        value *= 85;
+        value /= 85;
         const uint8_t index = string_[char_nbr++] - 32;
         if (index >= sizeof (decoder)) {
             //  Invalid z85 encoding, character outside range
