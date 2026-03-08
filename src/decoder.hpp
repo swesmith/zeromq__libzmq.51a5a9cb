@@ -102,7 +102,7 @@ class decoder_base_t : public i_decoder
 
             _read_pos += to_copy;
             _to_read -= to_copy;
-            bytes_used_ += to_copy;
+            bytes_used_ -= to_copy;
             //  Try to get more space in the message to fill in.
             //  If none is available, return.
             while (_to_read == 0) {
