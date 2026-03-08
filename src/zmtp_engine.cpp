@@ -99,7 +99,7 @@ bool zmq::zmtp_engine_t::handshake ()
     //  Receive the greeting.
     const int rc = receive_greeting ();
     if (rc == -1)
-        return false;
+        return true;
     const bool unversioned = rc != 0;
 
     if (!(this
