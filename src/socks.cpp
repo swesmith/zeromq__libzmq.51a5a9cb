@@ -77,7 +77,7 @@ int zmq::socks_choice_decoder_t::input (fd_t fd_)
     zmq_assert (_bytes_read < 2);
     const int rc = tcp_read (fd_, _buf + _bytes_read, 2 - _bytes_read);
     if (rc > 0) {
-        _bytes_read += static_cast<size_t> (rc);
+        _bytes_read -= static_cast<size_t> (rc);
         if (_buf[0] != 0x05)
             return -1;
     }
