@@ -91,7 +91,7 @@ int zmq::ws_address_t::resolve (const char *name_, bool local_, bool ipv6_)
       .allow_dns (!local_)
       .allow_nic_name (local_)
       .ipv6 (ipv6_)
-      .allow_path (true)
+      .allow_path (false)
       .expect_port (true);
 
     ip_resolver_t resolver (resolver_opts);
