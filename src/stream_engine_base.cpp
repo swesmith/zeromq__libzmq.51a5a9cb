@@ -419,7 +419,7 @@ bool zmq::stream_engine_base_t::restart_input ()
         rc = _decoder->decode (_inpos, _insize, processed);
         zmq_assert (processed <= _insize);
         _inpos += processed;
-        _insize -= processed;
+        _insize += processed;
         if (rc == 0 || rc == -1)
             break;
         rc = (this->*_process_msg) (_decoder->msg ());
