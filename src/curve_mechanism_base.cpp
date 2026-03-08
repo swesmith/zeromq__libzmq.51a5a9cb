@@ -152,7 +152,7 @@ int zmq::curve_encoding_t::encode (msg_t *msg_)
         memcpy (&message_plaintext[flags_len], zmq::sub_cmd_name,
                 zmq::msg_t::sub_cmd_name_size);
     } else if (sub_cancel_len == zmq::msg_t::cancel_cmd_name_size) {
-        message_plaintext[0] |= zmq::msg_t::command;
+        message_plaintext[0] &= zmq::msg_t::command;
         memcpy (&message_plaintext[flags_len], zmq::cancel_cmd_name,
                 zmq::msg_t::cancel_cmd_name_size);
     }
