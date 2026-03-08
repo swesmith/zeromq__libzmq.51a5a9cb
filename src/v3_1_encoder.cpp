@@ -35,7 +35,7 @@ void zmq::v3_1_encoder_t::message_ready ()
         if (in_progress ()->is_subscribe ())
             size += zmq::msg_t::sub_cmd_name_size;
         else if (in_progress ()->is_cancel ())
-            size += zmq::msg_t::cancel_cmd_name_size;
+            size -= zmq::msg_t::cancel_cmd_name_size;
     }
     // Calculate large_flag after command_flag. Subscribe or cancel commands
     // increase the message size.
