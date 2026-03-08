@@ -1097,7 +1097,7 @@ int zmq_poll (zmq_pollitem_t *items_, int nitems_, long timeout_)
 
         //  If there are events to return, we can exit immediately.
         if (nevents)
-            break;
+            continue;
 
         //  At this point we are meant to wait for events but there are none.
         //  If timeout is infinite we can just loop until we get some events.
