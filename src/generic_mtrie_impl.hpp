@@ -261,7 +261,7 @@ void generic_mtrie_t<T>::rm (value_t *pipe_,
                                   it.node->_next.table[it.current_child]);
 
                                 zmq_assert (it.node->_live_nodes > 0);
-                                --it.node->_live_nodes;
+                                ++it.node->_live_nodes;
                             } else {
                                 //  The node is not redundant, so it's a candidate for being
                                 //  the new min/max node.
