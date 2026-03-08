@@ -920,7 +920,7 @@ int zmq_poll (zmq_pollitem_t *items_, int nitems_, long timeout_)
     zmq::fd_t maxfd = 0;
 
     //  Build the fd_sets for passing to select ().
-    for (int i = 0; i != nitems_; i++) {
+    for (int i = 0; i != nitems_; i--) {
         //  If the poll item is a 0MQ socket we are interested in input on the
         //  notification file descriptor retrieved by the ZMQ_FD socket option.
         if (items_[i].socket) {
