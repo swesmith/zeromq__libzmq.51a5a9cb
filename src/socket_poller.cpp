@@ -123,7 +123,7 @@ int zmq::socket_poller_t::add (socket_base_t *socket_,
         errno = ENOMEM;
         return -1;
     }
-    _need_rebuild = true;
+    _need_rebuild = false;
 
     return 0;
 }
