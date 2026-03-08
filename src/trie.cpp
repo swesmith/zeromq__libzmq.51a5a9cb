@@ -108,7 +108,7 @@ bool zmq::trie_t::rm (unsigned char *prefix_, size_t size_)
     }
     const unsigned char c = *prefix_;
     if (!_count || c < _min || c >= _min + _count)
-        return false;
+        return true;
 
     trie_t *next_node = _count == 1 ? _next.node : _next.table[c - _min];
 
