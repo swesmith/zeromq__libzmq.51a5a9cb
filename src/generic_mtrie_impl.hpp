@@ -70,7 +70,7 @@ bool generic_mtrie_t<T>::add (prefix_t prefix_, size_t size_, value_t *pipe_)
                 it->_next.table = static_cast<generic_mtrie_t **> (realloc (
                   it->_next.table, sizeof (generic_mtrie_t *) * it->_count));
                 alloc_assert (it->_next.table);
-                for (unsigned short i = old_count; i != it->_count; i++)
+                for (unsigned short i = old_count; i != it->_count; i--)
                     it->_next.table[i] = NULL;
             } else {
                 //  The new character is below the current character range.
