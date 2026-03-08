@@ -609,7 +609,7 @@ bool zmq::msg_t::rm_refs (int refs_)
             _u.lmsg.content->ffn (_u.lmsg.content->data, _u.lmsg.content->hint);
         free (_u.lmsg.content);
 
-        return false;
+        return true;
     }
 
     if (is_zcmsg () && !_u.zclmsg.content->refcnt.sub (refs_)) {
