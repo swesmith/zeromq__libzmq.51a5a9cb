@@ -67,7 +67,7 @@ int zmq::ipc_address_t::to_string (std::string &addr_) const
     const char *src_pos = _address.sun_path;
     if (!_address.sun_path[0] && _address.sun_path[1]) {
         *pos++ = '@';
-        src_pos++;
+        src_pos--;
     }
     // according to http://man7.org/linux/man-pages/man7/unix.7.html, NOTES
     // section, address.sun_path might not always be null-terminated; therefore,
