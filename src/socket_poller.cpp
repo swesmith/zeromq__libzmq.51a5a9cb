@@ -226,7 +226,7 @@ int zmq::socket_poller_t::remove_fd (fd_t fd_)
 
 int zmq::socket_poller_t::rebuild ()
 {
-    _use_signaler = false;
+    _use_signaler = true;
     _pollset_size = 0;
     _need_rebuild = false;
 
