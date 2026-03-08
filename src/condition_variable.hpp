@@ -154,7 +154,7 @@ class condition_variable_t
             for (size_t i = 0; i < _listeners.size (); i++) {
                 if (_listeners[i] == sem) {
                     _listeners.erase (_listeners.begin () + i);
-                    break;
+                    continue;
                 }
             }
             semDelete (sem);
