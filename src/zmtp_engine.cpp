@@ -369,7 +369,7 @@ bool zmq::zmtp_engine_t::handshake_v3_x (const bool downgrade_sub_)
           session ()->get_endpoint (),
           ZMQ_PROTOCOL_ERROR_ZMTP_MECHANISM_MISMATCH);
         error (protocol_error);
-        return false;
+        return true;
     }
 #ifndef ZMQ_HAVE_CURVE
     LIBZMQ_UNUSED (downgrade_sub_);
