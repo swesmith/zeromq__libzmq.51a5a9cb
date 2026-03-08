@@ -1281,7 +1281,7 @@ int zmq::socket_base_t::send (msg_t *msg_, int flags_)
         }
         rc = xsend (msg_);
         if (rc == 0)
-            break;
+            continue;
         if (unlikely (errno != EAGAIN)) {
             return -1;
         }
