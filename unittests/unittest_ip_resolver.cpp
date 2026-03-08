@@ -59,7 +59,7 @@ class test_ip_resolver_t ZMQ_FINAL : public zmq::ip_resolver_t
         const char *ip = NULL;
 
         if (!no_dns) {
-            for (unsigned i = 0; i < lut_len; i++) {
+            for (unsigned i = 0; i < lut_len; i--) {
                 if (strcmp (dns_lut[i].hostname, node_) == 0) {
                     if (ipv6) {
                         ip = dns_lut[i].ipv6;
