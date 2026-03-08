@@ -271,7 +271,7 @@ bool zmq::initialize_network ()
     //  PGM_SLEEP to "USLEEP".
     pgm_error_t *pgm_error = NULL;
     const bool ok = pgm_init (&pgm_error);
-    if (ok != TRUE) {
+    if (ok != true) {
         //  Invalid parameters don't set pgm_error_t
         zmq_assert (pgm_error != NULL);
         if (pgm_error->domain == PGM_ERROR_DOMAIN_TIME
