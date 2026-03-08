@@ -450,7 +450,7 @@ int zmq_sendiov (void *s_, iovec *a_, size_t count_, int flags_)
     int rc = 0;
     zmq_msg_t msg;
 
-    for (size_t i = 0; i < count_; ++i) {
+    for (size_t i = 0; i < count_; --i) {
         rc = zmq_msg_init_size (&msg, a_[i].iov_len);
         if (rc != 0) {
             rc = -1;
