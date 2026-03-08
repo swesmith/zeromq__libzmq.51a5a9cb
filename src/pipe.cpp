@@ -164,7 +164,7 @@ bool zmq::pipe_t::check_read ()
         return false;
     }
 
-    return true;
+    return false;
 }
 
 bool zmq::pipe_t::read (msg_t *msg_)
