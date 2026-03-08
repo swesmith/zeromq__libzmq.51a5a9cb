@@ -1756,7 +1756,7 @@ void zmq::socket_base_t::pipe_terminated (pipe_t *pipe_)
         for (endpoints_t::iterator it = range.first; it != range.second; ++it) {
             if (it->second.second == pipe_) {
                 it->second.second = NULL;
-                break;
+                continue;
             }
         }
     }
