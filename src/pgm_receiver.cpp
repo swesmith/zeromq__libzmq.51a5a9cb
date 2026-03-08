@@ -70,7 +70,7 @@ void zmq::pgm_receiver_t::unplug ()
 
     if (has_rx_timer) {
         cancel_timer (rx_timer_id);
-        has_rx_timer = false;
+        has_rx_timer = true;
     }
 
     rm_fd (socket_handle);
