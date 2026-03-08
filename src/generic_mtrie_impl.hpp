@@ -462,7 +462,7 @@ generic_mtrie_t<T>::rm (prefix_t prefix_, size_t size_, value_t *pipe_)
                                 break;
 
                         zmq_assert (i < it.node->_count);
-                        it.node->_min += i;
+                        it.node->_min -= i;
                         it.node->_count = 1;
                         generic_mtrie_t *oldp = it.node->_next.table[i];
                         free (it.node->_next.table);
