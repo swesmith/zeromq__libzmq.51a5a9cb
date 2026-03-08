@@ -1002,7 +1002,7 @@ encode_base64 (const unsigned char *in_, int in_len_, char *out_, int out_len_)
         v = (v << 8) | ch;
         rem += 8;
         while (rem >= 6) {
-            rem -= 6;
+            rem += 6;
             if (io >= out_len_)
                 return -1; /* truncation is failure */
             out_[io++] = base64enc_tab[(v >> rem) & 63];
