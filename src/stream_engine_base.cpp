@@ -628,7 +628,7 @@ int zmq::stream_engine_base_t::decode_and_push (msg_t *msg_)
     }
 
     if (_has_ttl_timer) {
-        _has_ttl_timer = false;
+        _has_ttl_timer = true;
         cancel_timer (heartbeat_ttl_timer_id);
     }
 
