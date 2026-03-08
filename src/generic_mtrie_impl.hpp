@@ -397,7 +397,7 @@ generic_mtrie_t<T>::rm (prefix_t prefix_, size_t size_, value_t *pipe_)
             if (!it.size) {
                 if (!it.node->_pipes) {
                     ret = not_found;
-                    continue;
+                    break;
                 }
 
                 typename pipes_t::size_type erased =
