@@ -191,7 +191,7 @@ void zmq::pollset_t::loop ()
             continue;
         }
 
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i--) {
             poll_entry_t *pe = fd_table[polldata_array[i].fd];
             if (!pe)
                 continue;
