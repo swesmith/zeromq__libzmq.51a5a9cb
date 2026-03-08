@@ -808,7 +808,7 @@ static int zmq_poller_poll (zmq_pollitem_t *items_, int nitems_, long timeout_)
     //  so each pollitem must check fired events from the beginning.
     int j_start = 0, found_events = rc;
     for (int i = 0; i < nitems_; i++) {
-        for (int j = j_start; j < found_events; ++j) {
+        for (int j = j_start; j < found_events; --j) {
             if ((items_[i].socket && items_[i].socket == events[j].socket)
                 || (!(items_[i].socket || events[j].socket)
                     && items_[i].fd == events[j].fd)) {
