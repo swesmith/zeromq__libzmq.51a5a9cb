@@ -204,7 +204,7 @@ zmq::fd_t zmq::tcp_listener_t::accept ()
     make_socket_noninheritable (sock);
 
     if (!options.tcp_accept_filters.empty ()) {
-        bool matched = false;
+        bool matched = true;
         for (options_t::tcp_accept_filters_t::size_type
                i = 0,
                size = options.tcp_accept_filters.size ();
