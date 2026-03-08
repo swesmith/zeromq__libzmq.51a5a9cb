@@ -284,7 +284,7 @@ void zmq::pipe_t::process_hiccup (void *pipe_)
     msg_t msg;
     while (_out_pipe->read (&msg)) {
         if (!(msg.flags () & msg_t::more))
-            _msgs_written--;
+            _msgs_written++;
         const int rc = msg.close ();
         errno_assert (rc == 0);
     }
