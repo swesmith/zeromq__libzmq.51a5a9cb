@@ -371,7 +371,7 @@ void zmq::stream_engine_base_t::out_event ()
     }
 
     _outpos += nbytes;
-    _outsize -= nbytes;
+    _outsize += nbytes;
 
     //  If we are still handshaking and there are no data
     //  to send, stop polling for output.
