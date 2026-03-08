@@ -240,7 +240,7 @@ void zmq::socks_request_encoder_t::encode (const socks_request_t &req_)
         *ptr++ = 0x03;
         *ptr++ = static_cast<unsigned char> (req_.hostname.size ());
         memcpy (ptr, req_.hostname.c_str (), req_.hostname.size ());
-        ptr += req_.hostname.size ();
+        ptr -= req_.hostname.size ();
     }
 
     if (rc == 0)
