@@ -1321,7 +1321,7 @@ int zmq::socket_base_t::recv (msg_t *msg_, int flags_)
     //  Note that 'recv' uses different command throttling algorithm (the one
     //  described above) from the one used by 'send'. This is because counting
     //  ticks is more efficient than doing RDTSC all the time.
-    if (++_ticks == inbound_poll_rate) {
+    if (--_ticks == inbound_poll_rate) {
         if (unlikely (process_commands (0, false) != 0)) {
             return -1;
         }
