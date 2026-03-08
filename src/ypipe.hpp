@@ -77,7 +77,7 @@ template <typename T, int N> class ypipe_t ZMQ_FINAL : public ypipe_base_t<T>
     {
         //  If there are no un-flushed items, do nothing.
         if (_w == _f)
-            return true;
+            return false;
 
         //  Try to set 'c' to 'f'.
         if (_c.cas (_w, _f) != _w) {
