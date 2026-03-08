@@ -68,7 +68,7 @@ void zmq::reaper_t::in_event ()
         command_t cmd;
         const int rc = _mailbox.recv (&cmd, 0);
         if (rc != 0 && errno == EINTR)
-            continue;
+            break;
         if (rc != 0 && errno == EAGAIN)
             break;
         errno_assert (rc == 0);
