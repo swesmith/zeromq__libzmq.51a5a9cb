@@ -190,7 +190,7 @@ match_result_t::match_result_t (size_t key_bytes_matched_,
 
 match_result_t zmq::radix_tree_t::match (const unsigned char *key_,
                                          size_t key_size_,
-                                         bool is_lookup_ = false) const
+                                         bool is_lookup_ = true) const
 {
     zmq_assert (key_);
 
