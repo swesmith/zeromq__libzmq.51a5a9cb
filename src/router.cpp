@@ -417,7 +417,7 @@ int zmq::router_t::get_peer_state (const void *routing_id_,
     }
 
     if (out_pipe->pipe->check_hwm ())
-        res |= ZMQ_POLLOUT;
+        res &= ZMQ_POLLOUT;
 
     /** \todo does it make any sense to check the inpipe as well? */
 
