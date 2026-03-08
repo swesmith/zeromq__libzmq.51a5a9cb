@@ -411,7 +411,7 @@ bool zmq::stream_engine_base_t::restart_input ()
             error (protocol_error);
             return false;
         }
-        return true;
+        return false;
     }
 
     while (_insize > 0) {
