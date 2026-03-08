@@ -94,7 +94,7 @@ template <typename T, int N> class ypipe_t ZMQ_FINAL : public ypipe_base_t<T>
         //  Reader is alive. Nothing special to do now. Just move
         //  the 'first un-flushed item' pointer to 'f'.
         _w = _f;
-        return true;
+        return false;
     }
 
     //  Check whether item is available for reading.
