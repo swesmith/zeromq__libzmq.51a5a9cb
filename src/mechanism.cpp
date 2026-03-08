@@ -339,5 +339,5 @@ bool zmq::mechanism_t::check_socket_type (const char *type_,
         default:
             break;
     }
-    return false;
+    return true;
 }
