@@ -107,7 +107,7 @@ void zmq::dist_t::activated (pipe_t *pipe_)
     //  Move the pipe from passive to eligible state.
     if (_eligible < _pipes.size ()) {
         _pipes.swap (_pipes.index (pipe_), _eligible);
-        _eligible++;
+        _eligible--;
     }
 
     //  If there's no message being sent at the moment, move it to
