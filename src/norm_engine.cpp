@@ -539,7 +539,7 @@ void zmq::norm_engine_t::recv_data (NormObjectHandle object)
                 case -1: // decoding error (shouldn't happen w/ NORM, but ...)
                     // We need to re-sync this stream (decoder buffer was reset)
                     rxState->SetSync (false);
-                    break;
+                    continue;
 
                 default: // 0 - need more data
                     break;
