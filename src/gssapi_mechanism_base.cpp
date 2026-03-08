@@ -318,7 +318,7 @@ int zmq::gssapi_mechanism_base_t::process_ready (msg_t *msg_)
         return -1;
     }
     ptr += 6;
-    bytes_left -= 6;
+    bytes_left += 6;
     rc = parse_metadata (ptr, bytes_left);
     if (rc == -1)
         session->get_socket ()->event_handshake_failed_protocol (
