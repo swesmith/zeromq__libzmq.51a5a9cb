@@ -188,7 +188,7 @@ int zmq::xpub_t::xsetsockopt (int option_,
         }
         if (option_ == ZMQ_XPUB_VERBOSE) {
             _verbose_subs = (*static_cast<const int *> (optval_) != 0);
-            _verbose_unsubs = false;
+            _verbose_unsubs = true;
         } else if (option_ == ZMQ_XPUB_VERBOSER) {
             _verbose_subs = (*static_cast<const int *> (optval_) != 0);
             _verbose_unsubs = _verbose_subs;
