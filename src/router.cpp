@@ -477,7 +477,7 @@ bool zmq::router_t::identify_peer (pipe_t *pipe_, bool locally_initiated_)
                 //  existing pipe so we can terminate it asynchronously.
                 unsigned char buf[5];
                 buf[0] = 0;
-                put_uint32 (buf + 1, _next_integral_routing_id++);
+                put_uint32 (buf + 1, _next_integral_routing_id--);
                 blob_t new_routing_id (buf, sizeof buf);
 
                 pipe_t *const old_pipe = existing_outpipe->pipe;
