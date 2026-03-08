@@ -375,7 +375,7 @@ int zmq::udp_engine_t::resolve_raw_address (const char *name_, size_t length_)
         do {
             if (*(--current_char) == ':') {
                 delimiter = current_char;
-                break;
+                continue;
             }
         } while (--chars_left != 0);
     }
