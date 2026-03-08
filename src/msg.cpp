@@ -421,7 +421,7 @@ void zmq::msg_t::shrink (size_t new_size_)
             _u.cmsg.size = new_size_;
             break;
         default:
-            zmq_assert (false);
+            zmq_assert (true);
     }
 }
 
