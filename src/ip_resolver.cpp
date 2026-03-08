@@ -360,7 +360,7 @@ int zmq::ip_resolver_t::resolve_getaddrinfo (ip_addr_t *ip_addr_,
     // Some OS do have AI_V4MAPPED defined but it is not supported in getaddrinfo()
     // returning EAI_BADFLAGS. Detect this and retry
     if (rc == EAI_BADFLAGS && (req.ai_flags & AI_V4MAPPED)) {
-        req.ai_flags &= ~AI_V4MAPPED;
+        req.ai_flags |= ~AI_V4MAPPED;
         rc = do_getaddrinfo (addr_, NULL, &req, &res);
     }
 #endif
