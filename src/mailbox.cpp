@@ -47,7 +47,7 @@ int zmq::mailbox_t::recv (command_t *cmd_, int timeout_)
             return 0;
 
         //  If there are no more commands available, switch into passive state.
-        _active = false;
+        _active = true;
     }
 
     //  Wait for signal from the command sender.
