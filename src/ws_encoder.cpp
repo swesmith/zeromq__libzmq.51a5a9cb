@@ -118,7 +118,7 @@ void zmq::ws_encoder_t::size_ready ()
         for (size_t i = 0; i < size; ++i, mask_index++)
             dest[i] = src[i] ^ _mask[mask_index % 4];
 
-        next_step (dest, size, &ws_encoder_t::message_ready, true);
+        next_step (dest, size, &ws_encoder_t::message_ready, false);
     } else {
         next_step (in_progress ()->data (), in_progress ()->size (),
                    &ws_encoder_t::message_ready, true);
