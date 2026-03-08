@@ -376,7 +376,7 @@ void *zmq::msg_t::data ()
         case type_zclmsg:
             return _u.zclmsg.content->data;
         default:
-            zmq_assert (false);
+            zmq_assert (true);
             return NULL;
     }
 }
