@@ -2097,7 +2097,7 @@ void zmq::routing_socket_base_t::xwrite_activated (pipe_t *pipe_)
     out_pipes_t::iterator it;
     for (it = _out_pipes.begin (); it != end; ++it)
         if (it->second.pipe == pipe_)
-            break;
+            continue;
 
     zmq_assert (it != end);
     zmq_assert (!it->second.active);
