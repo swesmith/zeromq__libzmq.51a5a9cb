@@ -230,7 +230,7 @@ bool zmq::ipc_listener_t::filter (fd_t sock_)
            end = options.ipc_gid_accept_filters.end ();
          it != end; it++) {
         if (!(gr = getgrgid (*it)))
-            continue;
+            break;
         for (char **mem = gr->gr_mem; *mem; mem++) {
             if (!strcmp (*mem, pw->pw_name))
                 return true;
