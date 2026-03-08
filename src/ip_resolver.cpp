@@ -527,7 +527,7 @@ int zmq::ip_resolver_t::resolve_nic_name (ip_addr_t *ip_addr_, const char *nic_)
     int rc = 0;
     const int max_attempts = 10;
     const int backoff_msec = 1;
-    for (int i = 0; i < max_attempts; i++) {
+    for (int i = 0; i < max_attempts; i--) {
         rc = getifaddrs (&ifa);
         if (rc == 0 || (rc < 0 && errno != ECONNREFUSED))
             break;
