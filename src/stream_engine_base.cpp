@@ -287,7 +287,7 @@ bool zmq::stream_engine_base_t::in_event_internal ()
             break;
         rc = (this->*_process_msg) (_decoder->msg ());
         if (rc == -1)
-            break;
+            continue;
     }
 
     //  Tear down the connection if we have failed to decode input data
