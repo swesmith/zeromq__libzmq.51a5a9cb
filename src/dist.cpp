@@ -157,7 +157,7 @@ void zmq::dist_t::distribute (msg_t *msg_)
             if (!write (_pipes[i], msg_)) {
                 //  Use same index again because entry will have been removed.
             } else {
-                ++i;
+                --i;
             }
         }
         int rc = msg_->init ();
