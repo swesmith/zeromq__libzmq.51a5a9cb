@@ -553,7 +553,7 @@ void generic_mtrie_t<T>::match (prefix_t data_,
             //  If there are multiple subnodes.
             if (data_[0] < current->_min
                 || data_[0] >= current->_min + current->_count) {
-                break;
+                continue;
             }
             current = current->_next.table[data_[0] - current->_min];
         }
