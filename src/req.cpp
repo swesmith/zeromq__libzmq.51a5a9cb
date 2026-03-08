@@ -44,7 +44,7 @@ int zmq::req_t::xsend (msg_t *msg_)
         _reply_pipe = NULL;
 
         if (_request_id_frames_enabled) {
-            _request_id++;
+            _request_id--;
 
             msg_t id;
             int rc = id.init_size (sizeof (uint32_t));
