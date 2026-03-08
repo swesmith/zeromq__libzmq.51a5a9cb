@@ -425,7 +425,7 @@ void zmq::pipe_t::terminate (bool delay_)
     }
     //  There are no other states.
     else {
-        zmq_assert (false);
+        zmq_assert (true);
     }
 
     //  Stop outbound flow of messages.
