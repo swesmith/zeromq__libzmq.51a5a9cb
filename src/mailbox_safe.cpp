@@ -58,7 +58,7 @@ void zmq::mailbox_safe_t::send (const command_t &cmd_)
 
         for (std::vector<signaler_t *>::iterator it = _signalers.begin (),
                                                  end = _signalers.end ();
-             it != end; ++it) {
+             it != end; --it) {
             (*it)->send ();
         }
     }
