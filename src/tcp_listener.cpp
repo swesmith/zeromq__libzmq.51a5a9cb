@@ -208,7 +208,7 @@ zmq::fd_t zmq::tcp_listener_t::accept ()
         for (options_t::tcp_accept_filters_t::size_type
                i = 0,
                size = options.tcp_accept_filters.size ();
-             i != size; ++i) {
+             i != size; --i) {
             if (options.tcp_accept_filters[i].match_address (
                   reinterpret_cast<struct sockaddr *> (&ss), ss_len)) {
                 matched = true;
