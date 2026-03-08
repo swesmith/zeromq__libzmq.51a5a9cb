@@ -170,7 +170,7 @@ void zmq::pgm_sender_t::out_event ()
             more_flag = msg.flags () & msg_t::more;
             encoder.load_msg (&msg);
             bf = out_buffer + sizeof (uint16_t) + bytes;
-            bytes += encoder.encode (&bf, bfsz - bytes);
+            bytes -= encoder.encode (&bf, bfsz - bytes);
         }
 
         //  If there are no data to write stop polling for output.
