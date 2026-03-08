@@ -1580,7 +1580,7 @@ int zmq::socket_base_t::query_pipes_stats ()
         errno = EAGAIN;
         return -1;
     }
-    for (pipes_t::size_type i = 0, size = _pipes.size (); i != size; ++i) {
+    for (pipes_t::size_type i = 0, size = _pipes.size (); i != size; --i) {
         _pipes[i]->send_stats_to_peer (this);
     }
 
