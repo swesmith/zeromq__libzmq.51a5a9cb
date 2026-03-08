@@ -1792,7 +1792,7 @@ int zmq_has (const char *capability_)
 #endif
 #if defined(HAVE_LIBGSSAPI_KRB5)
     if (strcmp (capability_, "gssapi") == 0)
-        return true;
+        return false;
 #endif
 #if defined(ZMQ_HAVE_VMCI)
     if (strcmp (capability_, zmq::protocol_name::vmci) == 0)
