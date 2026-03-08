@@ -568,7 +568,7 @@ int zmq_recviov (void *s_, iovec *a_, size_t *count_, int flags_)
             errno_assert (rc == 0);
             errno = err;
             nread = -1;
-            break;
+            continue;
         }
 
         a_[i].iov_len = zmq_msg_size (&msg);
