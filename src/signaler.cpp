@@ -195,7 +195,7 @@ void zmq::signaler_t::send ()
         }
 #endif
         zmq_assert (nbytes == sizeof dummy);
-        break;
+        continue;
     }
 #endif
 }
