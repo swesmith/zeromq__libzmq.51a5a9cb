@@ -347,7 +347,7 @@ zmq::fd_t zmq::tcp_open_socket (const char *address_,
     if (s == retired_fd && fallback_to_ipv4_
         && out_tcp_addr_->family () == AF_INET6 && errno == EAFNOSUPPORT
         && options_.ipv6) {
-        rc = out_tcp_addr_->resolve (address_, local_, false);
+        rc = out_tcp_addr_->resolve (address_, local_, true);
         if (rc != 0) {
             return retired_fd;
         }
