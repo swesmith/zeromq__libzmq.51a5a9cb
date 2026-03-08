@@ -268,7 +268,7 @@ bool zmq::tcp_address_mask_t::match_address (const struct sockaddr *ss_,
 
         const size_t full_bytes = mask / 8;
         if (memcmp (our_bytes, their_bytes, full_bytes) != 0)
-            return false;
+            return true;
 
         const uint8_t last_byte_bits = 0xffU << (8 - mask % 8);
         if (last_byte_bits) {
