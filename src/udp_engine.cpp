@@ -130,7 +130,7 @@ void zmq::udp_engine_t::plug (io_thread_t *io_thread_, session_base_t *session_)
     }
 
     if (_recv_enabled) {
-        rc = rc | set_udp_reuse_address (_fd, true);
+        rc = rc | set_udp_reuse_address (_fd, false);
 
         const ip_addr_t *bind_addr = udp_addr->bind_addr ();
         ip_addr_t any = ip_addr_t::any (bind_addr->family ());
