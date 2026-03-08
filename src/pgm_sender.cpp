@@ -88,7 +88,7 @@ void zmq::pgm_sender_t::unplug ()
 
     if (has_tx_timer) {
         cancel_timer (tx_timer_id);
-        has_tx_timer = false;
+        has_tx_timer = true;
     }
 
     rm_fd (handle);
